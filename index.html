@@ -372,46 +372,78 @@
 
   <div class="system-card">
     <div class="system-header">
-      <div class="system-name">Cross-Server Teleportation</div>
-      <p class="system-desc">A fault-tolerant queue system that teleports groups of players to a separate game server. TeleportAsync fails silently in live production far more often than tutorials suggest, so the queue retries automatically, recovers cleanly if every attempt fails, and keeps the on-screen status in sync so no player is left stuck mid-teleport.</p>
+      <div class="system-name">Iceland Traversal &amp; Checkpoints</div>
+      <p class="system-desc">Players cross a frozen sea by jumping between drifting ice floes, collecting stars along the way. Glowing crystals act as checkpoints, and players can plant their own crystal so a fall doesn't send them all the way back.</p>
     </div>
     <div class="system-body">
-      <button class="code-toggle-btn" onclick="toggleScript(this, 'script-teleport')"><span class="chevron">▶</span> Show Script</button>
-      <div class="code-toggle-content" id="script-teleport">
-      <div class="code-block"><pre>local function teleportQueue()
-    canJoin = false
-    statusLabel.Text = "Teleporting!"
-    local attempts = 0
-    local success = false
-
-    repeat
-        attempts += 1
-        local ok, err = pcall(function()
-            TeleportService:TeleportAsync(PLACE_ID, queue)
-        end)
-        if ok then
-            success = true
-        else
-            warn("Attempt " .. attempts .. " failed: " .. tostring(err))
-            task.wait(3)
-        end
-    until success or attempts >= 5
-
-    if not success then
-        warn("All teleport attempts failed.")
-        statusLabel.Text = "Teleport Failed. Try again."
-        task.wait(3)
-        canJoin = true
-        counting = false
-        updateStatus()
-        return
-    end
-end</pre></div>
-      <p class="code-caption">TeleportAsync can fail for reasons outside your control, rate limits, unpublished places, server hiccups. This retries up to 5 times with a short backoff, and if every attempt fails, it fully resets queue state and the UI instead of leaving players stuck watching "Teleporting!" forever.</p>
-      </div>
       <div class="video-frame">
-        <video controls autoplay muted loop playsinline preload="auto" src="Teleportation.mp4"></video>
-        <div class="video-label">Teleportation.mp4</div>
+        <video controls autoplay muted loop playsinline preload="auto" src="Iceland.mp4"></video>
+        <div class="video-label">Iceland.mp4</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="system-card">
+    <div class="system-header">
+      <div class="system-name">Build a Home System</div>
+      <p class="system-desc">A home-decorating system with a categorised furniture shop, search, and a personal inventory. Items show a live placement preview, can be rotated before they're placed, and support both floor and wall furniture.</p>
+    </div>
+    <div class="system-body">
+      <div class="video-frame">
+        <video controls autoplay muted loop playsinline preload="auto" src="BuildAHome.mp4"></video>
+        <div class="video-label">BuildAHome.mp4</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="system-card">
+    <div class="system-header">
+      <div class="system-name">Tulip Field Wither System</div>
+      <p class="system-desc">Players wither a dense field of tulips, with the decay spreading outward from plant to plant and paying out coins. Earnings feed into a skill tree with upgrades such as withering more plants at once.</p>
+    </div>
+    <div class="system-body">
+      <div class="video-frame">
+        <video controls autoplay muted loop playsinline preload="auto" src="TulipField.mp4"></video>
+        <div class="video-label">TulipField.mp4</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="system-card">
+    <div class="system-header">
+      <div class="system-name">Weapon System</div>
+      <p class="system-desc">A first-person arsenal for a balloon-shooting game, from rifles to a flamethrower, gravity cannon and rainbow laser. Each weapon has its own ammo and effects, with a dev panel for swapping between them while testing.</p>
+    </div>
+    <div class="system-body">
+      <div class="video-frame">
+        <video controls autoplay muted loop playsinline preload="auto" src="Crawler.mp4"></video>
+        <div class="video-label">Weapons</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="system-card">
+    <div class="system-header">
+      <div class="system-name">Crawler Boss Fight</div>
+      <p class="system-desc">A night-time boss encounter against the Crawler, a giant skeleton that chases the player across sand and water. Includes a live boss health bar, hit damage and pursuit behaviour.</p>
+    </div>
+    <div class="system-body">
+      <div class="video-frame">
+        <video controls autoplay muted loop playsinline preload="auto" src="CrawlerReal.mp4"></video>
+        <div class="video-label">Crawler</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="system-card">
+    <div class="system-header">
+      <div class="system-name">Parkour Inc Cutscene</div>
+      <p class="system-desc">An animated intro cutscene for Parkour Inc, with a pirate crew, scripted camera moves and multiple locations, ending with the player stranded on an island.</p>
+    </div>
+    <div class="system-body">
+      <div class="video-frame">
+        <video controls autoplay muted loop playsinline preload="auto" src="Parkour Inc DEV place - Roblox Studio 2026-09-17 18-51-34 (1).mp4"></video>
+        <div class="video-label">Parkour Inc</div>
       </div>
     </div>
   </div>
@@ -477,42 +509,6 @@ end</pre></div>
 
   <div class="system-card">
     <div class="system-header">
-      <div class="system-name">Prop Disguise System</div>
-      <p class="system-desc">Players can transform into any tagged prop in the world to hide from zombies. The trickiest part isn't the transformation itself, it's making the cloned prop sit correctly on uneven ground: the client raycasts downward every frame to find the floor beneath the player, then corrects the prop's position using its own bounding box so it never floats or clips through terrain, regardless of the prop's size or shape.</p>
-    </div>
-    <div class="system-body">
-      <button class="code-toggle-btn" onclick="toggleScript(this, 'script-prop')"><span class="chevron">▶</span> Show Script</button>
-      <div class="code-toggle-content" id="script-prop">
-      <div class="code-block"><pre>RunService.RenderStepped:Connect(function()
-    if isTransformed and propClone then
-        local rootPos = humanoidRootPart.Position
-
-        local raycastParams = RaycastParams.new()
-        raycastParams.FilterDescendantsInstances = { character, propClone }
-        raycastParams.FilterType = Enum.RaycastFilterType.Exclude
-        local rayResult = workspace:Raycast(rootPos, Vector3.new(0, -10, 0), raycastParams)
-        local floorY = rayResult and rayResult.Position.Y or (rootPos.Y - 3)
-
-        local finalCFrame = CFrame.new(rootPos.X, floorY, rootPos.Z) * snappedRotation
-        propClone:SetPrimaryPartCFrame(finalCFrame)
-
-        local propCF, propSize = propClone:GetBoundingBox()
-        local propBottom = propCF.Position.Y - (propSize.Y / 2)
-        local correction = floorY - propBottom
-        propClone:SetPrimaryPartCFrame(finalCFrame + Vector3.new(0, correction, 0))
-    end
-end)</pre></div>
-      <p class="code-caption">Runs every frame while a player is disguised: a downward raycast finds the floor, then a bounding-box correction snaps the prop flush to it. This keeps any prop, of any size, sitting correctly on stairs, slopes, and uneven terrain without per-item tuning.</p>
-      </div>
-      <div class="video-frame">
-        <video controls autoplay muted loop playsinline preload="auto" src="TransformIntoProps.mp4"></video>
-        <div class="video-label">TransformIntoProps.mp4</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="system-card">
-    <div class="system-header">
       <div class="system-name">Fly System</div>
       <p class="system-desc">A toggleable flight mode that overrides normal character movement, letting players move freely on all three axes while flying is active and cleanly restoring default humanoid movement the moment it's switched off.</p>
     </div>
@@ -530,24 +526,6 @@ end)</pre></div>
   </div>
 
   <div class="system-card">
-    <div class="system-header">
-      <div class="system-name">Transform System</div>
-      <p class="system-desc">Describe what this transform system does and how it differs from Prop Disguise — e.g. player-to-character transform, size/shape morph, or ability-driven transformation.</p>
-    </div>
-    <div class="system-body">
-      <button class="code-toggle-btn" onclick="toggleScript(this, 'script-transform2')"><span class="chevron">▶</span> Show Script</button>
-      <div class="code-toggle-content" id="script-transform2">
-      <div class="code-block"><pre>-- Paste your Transform system script here</pre></div>
-      <p class="code-caption">Add a short explanation of the transform mechanic and any edge cases it handles.</p>
-      </div>
-      <div class="video-frame">
-        <video controls autoplay muted loop playsinline preload="auto" src="Transform2.mp4"></video>
-        <div class="video-label">Transform2.mp4</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="system-card">
       <div class="system-header">
           <div class="system-name">Hotel Elevator System</div>
           <p class="system-desc">
@@ -560,23 +538,6 @@ end)</pre></div>
           <div class="video-frame">
               <video controls autoplay muted loop playsinline preload="auto" src="Elevator.mp4"></video>
               <div class="video-label">Elevator.mp4</div>
-          </div>
-      </div>
-  </div>
-
-  <!-- Swimming Pool Cleanup Job System -->
-  <div class="system-card">
-      <div class="system-header">
-          <div class="system-name">Swimming Pool Cleanup Job System</div>
-          <p class="system-desc">
-              Players maintain the hotel's swimming pool by collecting floating debris and restoring cleanliness. The job features interactive collection mechanics and a satisfying progression loop.
-          </p>
-      </div>
-
-      <div class="system-body">
-          <div class="video-frame">
-              <video controls autoplay muted loop playsinline preload="auto" src="Job 3.mp4"></video>
-              <div class="video-label">Job 3.mp4</div>
           </div>
       </div>
   </div>
