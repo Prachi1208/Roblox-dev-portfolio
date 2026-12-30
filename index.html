@@ -104,6 +104,18 @@
   .project-body { padding: 1.5rem 2.5rem 2rem; }
   .project-metric { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-mono); font-size: 12px; color: var(--green); letter-spacing: 0.05em; margin-bottom: 1rem; }
 
+  /* DT STUDIOS GAMES */
+  .games-title { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; margin: 3rem 0 1.25rem; }
+  .games-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  .game-card { display: flex; flex-direction: column; padding: 1.75rem 2rem; background: var(--surface); border: 1px solid var(--border); color: var(--text); text-decoration: none; transition: border-color 0.2s; }
+  .game-card:hover, .game-card:focus-visible { border-color: var(--red); }
+  .game-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .game-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.25rem; }
+  .game-card .project-name { font-size: 1.3rem; line-height: 1.3; }
+  .game-card .project-metric { margin: 0.75rem 0; }
+  .game-card .project-badge { align-self: flex-start; margin-top: auto; }
+  @media (max-width: 640px) { .games-grid { grid-template-columns: minmax(0, 1fr); } .game-card { padding: 1.5rem 1.25rem; } }
+
   /* SCREENSHOT GALLERY */
   .gallery {
     display: grid;
@@ -678,6 +690,87 @@ end</pre></div>
         Grab your camera and start spotting! Explore multiple unique airport locations and photograph a huge variety of different aircraft as you build out your collection.
       </p>
     </div>
+  </div>
+
+  <h3 class="games-title">Games with DT Studios</h3>
+  <div class="games-grid">
+    <a class="game-card" href="https://www.roblox.com/games/135079017614182/HITBLOX" target="_blank" rel="noopener noreferrer">
+      <div class="project-name">HITBLOX</div>
+      <div class="project-sub">First-person stealth · 2026</div>
+      <div class="project-metric">14.1M+ visits</div>
+      <p>Take contracts as a hired assassin. Steal disguises, stage accidents and slip away before anyone notices.</p>
+      <span class="project-badge">Live on Roblox</span>
+    </a>
+    <a class="game-card" href="https://www.roblox.com/games/117591139715820/Spider-Wars" target="_blank" rel="noopener noreferrer">
+      <div class="project-name">Spider-Wars</div>
+      <div class="project-sub">Open-world action · 2026</div>
+      <div class="project-metric">4.8M+ visits</div>
+      <p>Web-swing across a huge city, fight enemy squads and a symbiote boss, or battle other heroes in PvP.</p>
+      <span class="project-badge">Live on Roblox</span>
+    </a>
+    <a class="game-card" href="https://www.roblox.com/games/92884771710232/Jelly-Merge" target="_blank" rel="noopener noreferrer">
+      <div class="project-name">ASMR Jelly Merge</div>
+      <div class="project-sub">Puzzle / Merge · 2026</div>
+      <div class="project-metric">1M+ visits</div>
+      <p>Merge squishy jellies into bigger numbers with satisfying ASMR sounds, daily missions and unlockable styles.</p>
+      <span class="project-badge">Live on Roblox</span>
+    </a>
+    <a class="game-card" href="https://www.roblox.com/games/106805326153309/Hair-Salon-Duels" target="_blank" rel="noopener noreferrer">
+      <div class="project-name">Hair Salon Duels</div>
+      <div class="project-sub">1v1 party game · 2026</div>
+      <div class="project-metric">127K+ visits</div>
+      <p>Cut, curl and dye hair to match a requested look. The most accurate stylist wins the duel.</p>
+      <span class="project-badge">Live on Roblox</span>
+    </a>
+    <a class="game-card" href="https://www.roblox.com/games/114138789448181/Make-Dresses" target="_blank" rel="noopener noreferrer">
+      <div class="project-name">Make Dresses</div>
+      <div class="project-sub">Dress-up sim · 2026</div>
+      <div class="project-metric">9.2M+ visits</div>
+      <p>Run a fashion studio: measure customers, choose patterns and fabrics, then cut and sew their outfits.</p>
+      <span class="project-badge">Live on Roblox</span>
+    </a>
+    <a class="game-card" href="https://www.roblox.com/games/70990751935174/Violent-Party" target="_blank" rel="noopener noreferrer">
+      <div class="project-name">Violent Party!</div>
+      <div class="project-sub">Party / Minigames · 2026</div>
+      <div class="project-metric">26.7M+ visits</div>
+      <p>A collection of chaotic party minigames to play against your friends.</p>
+      <span class="project-badge">Live on Roblox</span>
+    </a>
+    <a class="game-card" href="https://www.roblox.com/games/87718131028619/Popcorn-Cleanup" target="_blank" rel="noopener noreferrer">
+      <div class="project-name">Popcorn Cleanup</div>
+      <div class="project-sub">Cleaning sim / Horror · 2026</div>
+      <div class="project-metric">594K+ visits</div>
+      <p>Clean up a movie theater buried in popcorn, and hide in the piles when the lights go out.</p>
+      <span class="project-badge">Live on Roblox</span>
+    </a>
+    <a class="game-card" href="https://www.roblox.com/games/140589522816282/Might-Be-Stolen" target="_blank" rel="noopener noreferrer">
+      <div class="project-name">Might Be Stolen</div>
+      <div class="project-sub">Shopkeeping tycoon · 2026</div>
+      <div class="project-metric">319K+ visits</div>
+      <p>Run a black-market shop: buy suspicious goods, spot counterfeits and haggle with customers.</p>
+      <span class="project-badge">Live on Roblox</span>
+    </a>
+    <a class="game-card" href="https://www.roblox.com/games/97641115295026/Pray-For-Brainrots" target="_blank" rel="noopener noreferrer">
+      <div class="project-name">Pray for Brainrots</div>
+      <div class="project-sub">Collection tycoon · 2026</div>
+      <div class="project-metric">3.1M+ visits</div>
+      <p>Pray at the Gates of Heaven to break them open, grab Brainrots and earn money back at your base.</p>
+      <span class="project-badge">Live on Roblox</span>
+    </a>
+    <a class="game-card" href="https://www.roblox.com/games/110957280844226/Build-Your-SCP-Foundation" target="_blank" rel="noopener noreferrer">
+      <div class="project-name">Build Your SCP Foundation</div>
+      <div class="project-sub">Building sim · 2026</div>
+      <div class="project-metric">927K+ visits</div>
+      <p>Build a maze, fill it with monsters that catch visitors, and explore other players' creations.</p>
+      <span class="project-badge">Live on Roblox</span>
+    </a>
+    <a class="game-card" href="https://www.roblox.com/games/88793580588296/ChinaSide-Tycoon" target="_blank" rel="noopener noreferrer">
+      <div class="project-name">ChinaSide Tycoon</div>
+      <div class="project-sub">Business tycoon · 2026</div>
+      <div class="project-metric">3.4M+ visits</div>
+      <p>Run a shipping agency: photograph and pack orders, hire staff, open a factory and survive police raids.</p>
+      <span class="project-badge">Live on Roblox</span>
+    </a>
   </div>
 
   <div class="and-more">... and more!</div>
