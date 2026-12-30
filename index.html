@@ -104,17 +104,34 @@
   .project-body { padding: 1.5rem 2.5rem 2rem; }
   .project-metric { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-mono); font-size: 12px; color: var(--green); letter-spacing: 0.05em; margin-bottom: 1rem; }
 
-  /* DT STUDIOS GAMES */
-  .games-title { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; margin: 3rem 0 1.25rem; }
-  .games-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
-  .game-card { display: flex; flex-direction: column; padding: 1.75rem 2rem; background: var(--surface); border: 1px solid var(--border); color: var(--text); text-decoration: none; transition: border-color 0.2s; }
-  .game-card:hover, .game-card:focus-visible { border-color: var(--red); }
-  .game-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .game-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.25rem; }
-  .game-card .project-name { font-size: 1.3rem; line-height: 1.3; }
-  .game-card .project-metric { margin: 0.75rem 0; }
-  .game-card .project-badge { align-self: flex-start; margin-top: auto; }
-  @media (max-width: 640px) { .games-grid { grid-template-columns: minmax(0, 1fr); } .game-card { padding: 1.5rem 1.25rem; } }
+  /* GAMES SLIDER */
+  .slider-bar { display: flex; align-items: center; justify-content: space-between; margin: -1.5rem 0 1rem; }
+  .slider-count { font-family: var(--font-mono); font-size: 14px; color: var(--muted); }
+  .slider-btns { display: flex; gap: 0.5rem; }
+  .slider-btns button { width: 52px; height: 48px; font-size: 1.25rem; font-family: var(--font-display); color: #fff; background: var(--red); border: none; cursor: pointer; transition: opacity 0.2s; }
+  .slider-btns button:hover { opacity: 0.88; }
+  .slider-btns button:disabled { background: var(--surface2); color: var(--muted); cursor: default; }
+  .slides { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; scrollbar-color: var(--muted) var(--surface2); }
+  .slides:focus-visible, .slide:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+  .slide { flex: 0 0 90%; min-width: 0; scroll-snap-align: start; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); background: var(--surface); border: 1px solid var(--border); color: var(--text); text-decoration: none; transition: border-color 0.2s; }
+  .slide:last-child { flex-basis: 100%; }
+  .slide:hover { border-color: var(--border2); }
+  .slide-art { display: block; aspect-ratio: 16/9; background: var(--surface2); align-self: center; }
+  .slide-thumb { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .slide-info { display: flex; flex-direction: column; justify-content: center; gap: 0.75rem; padding: 1.25rem 1.5rem; }
+  .slide-head { display: flex; align-items: center; gap: 0.9rem; }
+  .slide-icon { flex: none; width: 64px; height: 64px; border-radius: 14px; background: var(--surface2); }
+  .slide .project-name { font-size: 1.3rem; line-height: 1.2; margin: 0; }
+  .slide .project-metric { font-size: 15px; font-weight: 700; margin: 0; }
+  .slide-desc { font-size: 0.9rem; line-height: 1.6; color: var(--muted); }
+  .slide-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .slide-tags .project-badge, .slide-studio { font-family: var(--font-mono); font-size: 11px; padding: 0.35rem 0.75rem; }
+  .slide-studio { border: 1px solid var(--border2); color: var(--text); }
+  @media (max-width: 800px) {
+    .slide { grid-template-columns: minmax(0, 1fr); align-content: start; }
+    .slide-art { align-self: start; }
+    .slide-info { justify-content: flex-start; }
+  }
 
   /* SCREENSHOT GALLERY */
   .gallery {
@@ -349,6 +366,14 @@
     .thumb-row { grid-template-columns: 1fr 1fr; }
   }
 </style>
+<script>
+  // Game art: if the live Roblox lookup fails, use the saved address, then hide the picture.
+  function gameImageBackup(img) {
+    var backup = img.getAttribute('data-backup');
+    if (backup) { img.removeAttribute('data-backup'); img.src = backup; }
+    else { img.style.visibility = 'hidden'; }
+  }
+</script>
 </head>
 <body>
 
@@ -617,160 +642,211 @@ end</pre></div>
   <div class="section-label">/ 02 projects</div>
   <h2 class="section-title">What I've Contributed to</h2>
 
-  <div class="project-card">
-    <div class="project-header">
-      <div>
-        <div class="project-name">Web Swing for Lucky Blocks</div>
-        <div class="project-sub">Luau · Roblox Studio · Web-Swinging / Traversal</div>
-      </div>
-      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:0.5rem;">
-        <a href="https://www.roblox.com/games/86455914125987/Web-Swing-for-Lucky-Blocks" target="_blank" rel="noopener noreferrer" class="project-badge">Live on Roblox</a>
-        <span class="project-year">2025</span>
-      </div>
+  <div class="slider">
+    <div class="slider-bar">
+      <span class="slider-count" id="gameCount" aria-live="polite">1 / 15</span>
+      <span class="slider-btns">
+        <button type="button" id="gamePrev" aria-label="Previous game">←</button>
+        <button type="button" id="gameNext" aria-label="Next game">→</button>
+      </span>
     </div>
-    <div class="project-body">
-      <div class="project-metric">8.9M+ visits</div>
-      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:1.5rem; max-width:640px; line-height:1.75;">
-        Swing across the map collecting Lucky Blocks with a physics-driven web-swinging traversal system.
-      </p>
+    <div class="slides" id="gameSlides" tabindex="0" role="region" aria-label="Games, scroll sideways for more">
+      <a class="slide" href="https://www.roblox.com/games/86455914125987/Web-Swing-for-Lucky-Blocks" target="_blank" rel="noopener noreferrer">
+        <span class="slide-art"><img class="slide-thumb" src="/api/thumb?game=10259382573&amp;kind=thumb" data-backup="https://tr.rbxcdn.com/180DAY-19cb41fbcb0f37f38cdf28c3630a3652/768/432/Image/Png/noFilter" alt="Web Swing for Lucky Blocks thumbnail" loading="lazy" onerror="gameImageBackup(this)"></span>
+        <span class="slide-info">
+          <span class="slide-head">
+            <img class="slide-icon" src="/api/thumb?game=10259382573&amp;kind=icon" data-backup="https://tr.rbxcdn.com/180DAY-f5bc8e7be605eea3f2b3037725349456/256/256/Image/Png/noFilter" alt="" loading="lazy" onerror="gameImageBackup(this)">
+            <span class="project-name">Web Swing for Lucky Blocks</span>
+          </span>
+          <span class="project-sub">Web-Swinging / Traversal · 2025</span>
+          <span class="project-metric">8.8M+ visits</span>
+          <span class="slide-desc">Swing across the map collecting Lucky Blocks with a physics-driven web-swinging traversal system.</span>
+          <span class="slide-tags"><span class="project-badge">Play on Roblox ↗</span></span>
+        </span>
+      </a>
+      <a class="slide" href="https://www.roblox.com/games/103060898621269/Place-the-Keycaps" target="_blank" rel="noopener noreferrer">
+        <span class="slide-art"><img class="slide-thumb" src="/api/thumb?game=10388509406&amp;kind=thumb" data-backup="https://tr.rbxcdn.com/180DAY-b3db13b4b00715cadd7929b01bf37370/768/432/Image/Png/noFilter" alt="Place the Keycaps thumbnail" loading="lazy" onerror="gameImageBackup(this)"></span>
+        <span class="slide-info">
+          <span class="slide-head">
+            <img class="slide-icon" src="/api/thumb?game=10388509406&amp;kind=icon" data-backup="https://tr.rbxcdn.com/180DAY-2bda175665c0281a7657f88e5450d02d/256/256/Image/Png/noFilter" alt="" loading="lazy" onerror="gameImageBackup(this)">
+            <span class="project-name">Place the Keycaps</span>
+          </span>
+          <span class="project-sub">Sorting / Collection Sim · 2026</span>
+          <span class="project-metric">10.2M+ visits</span>
+          <span class="slide-desc">Sort a pile of keycaps to complete your keyboard collection!</span>
+          <span class="slide-tags"><span class="project-badge">Play on Roblox ↗</span></span>
+        </span>
+      </a>
+      <a class="slide" href="https://www.roblox.com/games/131813285345356/BitRuto-THE-STRONGEST" target="_blank" rel="noopener noreferrer">
+        <span class="slide-art"><img class="slide-thumb" src="/api/thumb?game=10288364615&amp;kind=thumb" data-backup="https://tr.rbxcdn.com/180DAY-825e88203f6d355d783acf8f5683db87/768/432/Image/Png/noFilter" alt="Bitruto thumbnail" loading="lazy" onerror="gameImageBackup(this)"></span>
+        <span class="slide-info">
+          <span class="slide-head">
+            <img class="slide-icon" src="/api/thumb?game=10288364615&amp;kind=icon" data-backup="https://tr.rbxcdn.com/180DAY-a714c4829613eb9fdb6a90d1b7b1f6ca/256/256/Image/Png/noFilter" alt="" loading="lazy" onerror="gameImageBackup(this)">
+            <span class="project-name">Bitruto</span>
+          </span>
+          <span class="project-sub">Naruto story based sim · 2026</span>
+          <span class="project-metric">180K+ visits</span>
+          <span class="slide-desc">The shinobi LIFE SIM: be born, train, awaken your bloodline, go rogue, join the Akatsuki or become Kage — then die and live a whole new life. Every life differs.</span>
+          <span class="slide-tags"><span class="project-badge">Play on Roblox ↗</span></span>
+        </span>
+      </a>
+      <a class="slide" href="https://www.roblox.com/games/79033168696493/Planespotting-Simulator" target="_blank" rel="noopener noreferrer">
+        <span class="slide-art"><img class="slide-thumb" src="/api/thumb?game=9520670279&amp;kind=thumb" data-backup="https://tr.rbxcdn.com/180DAY-f7ed9fd35758dfaff01c219bf823971c/768/432/Image/Png/noFilter" alt="Plane Spotting Simulator thumbnail" loading="lazy" onerror="gameImageBackup(this)"></span>
+        <span class="slide-info">
+          <span class="slide-head">
+            <img class="slide-icon" src="/api/thumb?game=9520670279&amp;kind=icon" data-backup="https://tr.rbxcdn.com/180DAY-79567f502725928bfa9dd97f5ac14184/256/256/Image/Png/noFilter" alt="" loading="lazy" onerror="gameImageBackup(this)">
+            <span class="project-name">Plane Spotting Simulator</span>
+          </span>
+          <span class="project-sub">Exploration / Photography Sim · 2025</span>
+          <span class="project-metric">2.6M+ visits</span>
+          <span class="slide-desc">Grab your camera and start spotting! Explore multiple unique airport locations and photograph a huge variety of different aircraft as you build out your collection.</span>
+          <span class="slide-tags"><span class="project-badge">Play on Roblox ↗</span></span>
+        </span>
+      </a>
+      <a class="slide" href="https://www.roblox.com/games/135079017614182/HITBLOX" target="_blank" rel="noopener noreferrer">
+        <span class="slide-art"><img class="slide-thumb" src="/api/thumb?game=10774632516&amp;kind=thumb" data-backup="https://tr.rbxcdn.com/180DAY-ca84521cf1a84c589111390509d6a356/768/432/Image/Png/noFilter" alt="HITBLOX thumbnail" loading="lazy" onerror="gameImageBackup(this)"></span>
+        <span class="slide-info">
+          <span class="slide-head">
+            <img class="slide-icon" src="/api/thumb?game=10774632516&amp;kind=icon" data-backup="https://tr.rbxcdn.com/180DAY-25b5e91ce7236db1b6700a27e162e538/256/256/Image/Png/noFilter" alt="" loading="lazy" onerror="gameImageBackup(this)">
+            <span class="project-name">HITBLOX</span>
+          </span>
+          <span class="project-sub">First-person stealth · 2026</span>
+          <span class="project-metric">14.1M+ visits</span>
+          <span class="slide-desc">Take contracts as a hired assassin. Steal disguises, stage accidents and slip away before anyone notices.</span>
+          <span class="slide-tags"><span class="slide-studio">DT Studios</span><span class="project-badge">Play on Roblox ↗</span></span>
+        </span>
+      </a>
+      <a class="slide" href="https://www.roblox.com/games/117591139715820/Spider-Wars" target="_blank" rel="noopener noreferrer">
+        <span class="slide-art"><img class="slide-thumb" src="/api/thumb?game=10779438675&amp;kind=thumb" data-backup="https://tr.rbxcdn.com/180DAY-4f35fceef8d6abdfc2853caf9788fe8d/768/432/Image/Png/noFilter" alt="Spider-Wars thumbnail" loading="lazy" onerror="gameImageBackup(this)"></span>
+        <span class="slide-info">
+          <span class="slide-head">
+            <img class="slide-icon" src="/api/thumb?game=10779438675&amp;kind=icon" data-backup="https://tr.rbxcdn.com/180DAY-0a38f6af2474d27cfe945d10cdbb0738/256/256/Image/Png/noFilter" alt="" loading="lazy" onerror="gameImageBackup(this)">
+            <span class="project-name">Spider-Wars</span>
+          </span>
+          <span class="project-sub">Open-world action · 2026</span>
+          <span class="project-metric">4.8M+ visits</span>
+          <span class="slide-desc">Web-swing across a huge city, fight enemy squads and a symbiote boss, or battle other heroes in PvP.</span>
+          <span class="slide-tags"><span class="slide-studio">DT Studios</span><span class="project-badge">Play on Roblox ↗</span></span>
+        </span>
+      </a>
+      <a class="slide" href="https://www.roblox.com/games/92884771710232/Jelly-Merge" target="_blank" rel="noopener noreferrer">
+        <span class="slide-art"><img class="slide-thumb" src="/api/thumb?game=10777466239&amp;kind=thumb" data-backup="https://tr.rbxcdn.com/180DAY-6f075e8487b612fb371889ee1a24a884/768/432/Image/Png/noFilter" alt="ASMR Jelly Merge thumbnail" loading="lazy" onerror="gameImageBackup(this)"></span>
+        <span class="slide-info">
+          <span class="slide-head">
+            <img class="slide-icon" src="/api/thumb?game=10777466239&amp;kind=icon" data-backup="https://tr.rbxcdn.com/180DAY-c3e4bcb6c9230a849c7febe1efd9ee05/256/256/Image/Png/noFilter" alt="" loading="lazy" onerror="gameImageBackup(this)">
+            <span class="project-name">ASMR Jelly Merge</span>
+          </span>
+          <span class="project-sub">Puzzle / Merge · 2026</span>
+          <span class="project-metric">1M+ visits</span>
+          <span class="slide-desc">Merge squishy jellies into bigger numbers with satisfying ASMR sounds, daily missions and unlockable styles.</span>
+          <span class="slide-tags"><span class="slide-studio">DT Studios</span><span class="project-badge">Play on Roblox ↗</span></span>
+        </span>
+      </a>
+      <a class="slide" href="https://www.roblox.com/games/106805326153309/Hair-Salon-Duels" target="_blank" rel="noopener noreferrer">
+        <span class="slide-art"><img class="slide-thumb" src="/api/thumb?game=10787346444&amp;kind=thumb" data-backup="https://tr.rbxcdn.com/180DAY-1a1cdfc629244dd36a032c9a27fc5886/768/432/Image/Png/noFilter" alt="Hair Salon Duels thumbnail" loading="lazy" onerror="gameImageBackup(this)"></span>
+        <span class="slide-info">
+          <span class="slide-head">
+            <img class="slide-icon" src="/api/thumb?game=10787346444&amp;kind=icon" data-backup="https://tr.rbxcdn.com/180DAY-01bf76a9801b29113eb390f86a2651b0/256/256/Image/Png/noFilter" alt="" loading="lazy" onerror="gameImageBackup(this)">
+            <span class="project-name">Hair Salon Duels</span>
+          </span>
+          <span class="project-sub">1v1 party game · 2026</span>
+          <span class="project-metric">127K+ visits</span>
+          <span class="slide-desc">Cut, curl and dye hair to match a requested look. The most accurate stylist wins the duel.</span>
+          <span class="slide-tags"><span class="slide-studio">DT Studios</span><span class="project-badge">Play on Roblox ↗</span></span>
+        </span>
+      </a>
+      <a class="slide" href="https://www.roblox.com/games/114138789448181/Make-Dresses" target="_blank" rel="noopener noreferrer">
+        <span class="slide-art"><img class="slide-thumb" src="/api/thumb?game=10768202113&amp;kind=thumb" data-backup="https://tr.rbxcdn.com/180DAY-caf491295fc67b7be2d62b13cb21b079/768/432/Image/Png/noFilter" alt="Make Dresses thumbnail" loading="lazy" onerror="gameImageBackup(this)"></span>
+        <span class="slide-info">
+          <span class="slide-head">
+            <img class="slide-icon" src="/api/thumb?game=10768202113&amp;kind=icon" data-backup="https://tr.rbxcdn.com/180DAY-e23491850ee220bd1ea78ef7772533b7/256/256/Image/Png/noFilter" alt="" loading="lazy" onerror="gameImageBackup(this)">
+            <span class="project-name">Make Dresses</span>
+          </span>
+          <span class="project-sub">Dress-up sim · 2026</span>
+          <span class="project-metric">9.2M+ visits</span>
+          <span class="slide-desc">Run a fashion studio: measure customers, choose patterns and fabrics, then cut and sew their outfits.</span>
+          <span class="slide-tags"><span class="slide-studio">DT Studios</span><span class="project-badge">Play on Roblox ↗</span></span>
+        </span>
+      </a>
+      <a class="slide" href="https://www.roblox.com/games/70990751935174/Violent-Party" target="_blank" rel="noopener noreferrer">
+        <span class="slide-art"><img class="slide-thumb" src="/api/thumb?game=10113997049&amp;kind=thumb" data-backup="https://tr.rbxcdn.com/180DAY-97bfbe6f6082ca080033bab08c5190aa/768/432/Image/Png/noFilter" alt="Violent Party! thumbnail" loading="lazy" onerror="gameImageBackup(this)"></span>
+        <span class="slide-info">
+          <span class="slide-head">
+            <img class="slide-icon" src="/api/thumb?game=10113997049&amp;kind=icon" data-backup="https://tr.rbxcdn.com/180DAY-e58562dcebbd3916ff95fad812416d25/256/256/Image/Png/noFilter" alt="" loading="lazy" onerror="gameImageBackup(this)">
+            <span class="project-name">Violent Party!</span>
+          </span>
+          <span class="project-sub">Party / Minigames · 2026</span>
+          <span class="project-metric">26.7M+ visits</span>
+          <span class="slide-desc">A collection of chaotic party minigames to play against your friends.</span>
+          <span class="slide-tags"><span class="slide-studio">DT Studios</span><span class="project-badge">Play on Roblox ↗</span></span>
+        </span>
+      </a>
+      <a class="slide" href="https://www.roblox.com/games/87718131028619/Popcorn-Cleanup" target="_blank" rel="noopener noreferrer">
+        <span class="slide-art"><img class="slide-thumb" src="/api/thumb?game=10777436016&amp;kind=thumb" data-backup="https://tr.rbxcdn.com/180DAY-f4066c38d08f0c2178b0600060d4aced/768/432/Image/Png/noFilter" alt="Popcorn Cleanup thumbnail" loading="lazy" onerror="gameImageBackup(this)"></span>
+        <span class="slide-info">
+          <span class="slide-head">
+            <img class="slide-icon" src="/api/thumb?game=10777436016&amp;kind=icon" data-backup="https://tr.rbxcdn.com/180DAY-c890fac9983bdded6d7b51ed46f7103b/256/256/Image/Png/noFilter" alt="" loading="lazy" onerror="gameImageBackup(this)">
+            <span class="project-name">Popcorn Cleanup</span>
+          </span>
+          <span class="project-sub">Cleaning sim / Horror · 2026</span>
+          <span class="project-metric">594K+ visits</span>
+          <span class="slide-desc">Clean up a movie theater buried in popcorn, and hide in the piles when the lights go out.</span>
+          <span class="slide-tags"><span class="slide-studio">DT Studios</span><span class="project-badge">Play on Roblox ↗</span></span>
+        </span>
+      </a>
+      <a class="slide" href="https://www.roblox.com/games/140589522816282/Might-Be-Stolen" target="_blank" rel="noopener noreferrer">
+        <span class="slide-art"><img class="slide-thumb" src="/api/thumb?game=10774888025&amp;kind=thumb" data-backup="https://tr.rbxcdn.com/180DAY-f72a42ce311ec0f70cc31751db2186fc/768/432/Image/Png/noFilter" alt="Might Be Stolen thumbnail" loading="lazy" onerror="gameImageBackup(this)"></span>
+        <span class="slide-info">
+          <span class="slide-head">
+            <img class="slide-icon" src="/api/thumb?game=10774888025&amp;kind=icon" data-backup="https://tr.rbxcdn.com/180DAY-9867be5b89c4ae032add82fe9440fcbd/256/256/Image/Png/noFilter" alt="" loading="lazy" onerror="gameImageBackup(this)">
+            <span class="project-name">Might Be Stolen</span>
+          </span>
+          <span class="project-sub">Shopkeeping tycoon · 2026</span>
+          <span class="project-metric">319K+ visits</span>
+          <span class="slide-desc">Run a black-market shop: buy suspicious goods, spot counterfeits and haggle with customers.</span>
+          <span class="slide-tags"><span class="slide-studio">DT Studios</span><span class="project-badge">Play on Roblox ↗</span></span>
+        </span>
+      </a>
+      <a class="slide" href="https://www.roblox.com/games/97641115295026/Pray-For-Brainrots" target="_blank" rel="noopener noreferrer">
+        <span class="slide-art"><img class="slide-thumb" src="/api/thumb?game=10558159857&amp;kind=thumb" data-backup="https://tr.rbxcdn.com/180DAY-7b39f6b302ef51aed9a76baba32b6d23/768/432/Image/Png/noFilter" alt="Pray for Brainrots thumbnail" loading="lazy" onerror="gameImageBackup(this)"></span>
+        <span class="slide-info">
+          <span class="slide-head">
+            <img class="slide-icon" src="/api/thumb?game=10558159857&amp;kind=icon" data-backup="https://tr.rbxcdn.com/180DAY-7cced88d29fd05320d62f8e996e53e6f/256/256/Image/Png/noFilter" alt="" loading="lazy" onerror="gameImageBackup(this)">
+            <span class="project-name">Pray for Brainrots</span>
+          </span>
+          <span class="project-sub">Collection tycoon · 2026</span>
+          <span class="project-metric">3.1M+ visits</span>
+          <span class="slide-desc">Pray at the Gates of Heaven to break them open, grab Brainrots and earn money back at your base.</span>
+          <span class="slide-tags"><span class="slide-studio">DT Studios</span><span class="project-badge">Play on Roblox ↗</span></span>
+        </span>
+      </a>
+      <a class="slide" href="https://www.roblox.com/games/110957280844226/Build-Your-SCP-Foundation" target="_blank" rel="noopener noreferrer">
+        <span class="slide-art"><img class="slide-thumb" src="/api/thumb?game=10662067083&amp;kind=thumb" data-backup="https://tr.rbxcdn.com/180DAY-14ba7ef622f67a3b1d9d2ff7e8459ec5/768/432/Image/Png/noFilter" alt="Build Your SCP Foundation thumbnail" loading="lazy" onerror="gameImageBackup(this)"></span>
+        <span class="slide-info">
+          <span class="slide-head">
+            <img class="slide-icon" src="/api/thumb?game=10662067083&amp;kind=icon" data-backup="https://tr.rbxcdn.com/180DAY-1c57d00e5df87568a91a58bb0c308e44/256/256/Image/Png/noFilter" alt="" loading="lazy" onerror="gameImageBackup(this)">
+            <span class="project-name">Build Your SCP Foundation</span>
+          </span>
+          <span class="project-sub">Building sim · 2026</span>
+          <span class="project-metric">927K+ visits</span>
+          <span class="slide-desc">Build a maze, fill it with monsters that catch visitors, and explore other players' creations.</span>
+          <span class="slide-tags"><span class="slide-studio">DT Studios</span><span class="project-badge">Play on Roblox ↗</span></span>
+        </span>
+      </a>
+      <a class="slide" href="https://www.roblox.com/games/88793580588296/ChinaSide-Tycoon" target="_blank" rel="noopener noreferrer">
+        <span class="slide-art"><img class="slide-thumb" src="/api/thumb?game=10764967952&amp;kind=thumb" data-backup="https://tr.rbxcdn.com/180DAY-b24a2d6cae045041c41e8b06c3f19c11/768/432/Image/Png/noFilter" alt="ChinaSide Tycoon thumbnail" loading="lazy" onerror="gameImageBackup(this)"></span>
+        <span class="slide-info">
+          <span class="slide-head">
+            <img class="slide-icon" src="/api/thumb?game=10764967952&amp;kind=icon" data-backup="https://tr.rbxcdn.com/180DAY-851f8bd75b2e1cf164ed67217c7a7dd2/256/256/Image/Png/noFilter" alt="" loading="lazy" onerror="gameImageBackup(this)">
+            <span class="project-name">ChinaSide Tycoon</span>
+          </span>
+          <span class="project-sub">Business tycoon · 2026</span>
+          <span class="project-metric">3.4M+ visits</span>
+          <span class="slide-desc">Run a shipping agency: photograph and pack orders, hire staff, open a factory and survive police raids.</span>
+          <span class="slide-tags"><span class="slide-studio">DT Studios</span><span class="project-badge">Play on Roblox ↗</span></span>
+        </span>
+      </a>
     </div>
-  </div>
-
-  <div class="project-card">
-    <div class="project-header">
-      <div>
-        <div class="project-name">Place the Keycaps</div>
-        <div class="project-sub">Luau · Roblox Studio · Sorting / Collection Sim</div>
-      </div>
-      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:0.5rem;">
-        <a href="https://www.roblox.com/games/103060898621269/Place-the-Keycaps" target="_blank" rel="noopener noreferrer" class="project-badge">Live on Roblox</a>
-        <span class="project-year">2026</span>
-      </div>
-    </div>
-    <div class="project-body">
-      <div class="project-metric">9.3M+ visits</div>
-      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:1.5rem; max-width:640px; line-height:1.75;">
-        Sort a pile of keycaps to complete your keyboard collection!
-      </p>
-    </div>
-  </div>
-
-   <div class="project-card">
-    <div class="project-header">
-      <div>
-        <div class="project-name">Bitruto</div>
-        <div class="project-sub">Luau · Roblox Studio · Naruto story based sim</div>
-      </div>
-      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:0.5rem;">
-        <a href="https://www.roblox.com/games/131813285345356/BitRuto-THE-STRONGEST" target="_blank" rel="noopener noreferrer" class="project-badge">Live on Roblox</a>
-        <span class="project-year">2026</span>
-      </div>
-    </div>
-    <div class="project-body">
-      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:1.5rem; max-width:640px; line-height:1.75;">
-        The shinobi LIFE SIM: be born, train, awaken your bloodline, go rogue, join the Akatsuki or become Kage — then die and live a whole new life. Every life differs.
-      </p>
-    </div>
-  </div>
-
-  <div class="project-card">
-    <div class="project-header">
-      <div>
-        <div class="project-name">Plane Spotting Simulator </div>
-        <div class="project-sub">Luau · Roblox Studio · Exploration / Photography Sim</div>
-      </div>
-      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:0.5rem;">
-        <a href="https://www.roblox.com/games/79033168696493/Planespotting-Simulator" target="_blank" rel="noopener noreferrer" class="project-badge">Live on Roblox</a>
-        <span class="project-year">2025</span>
-      </div>
-    </div>
-    <div class="project-body">
-      <div class="project-metric">2M+ views</div>
-      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:1.5rem; max-width:640px; line-height:1.75;">
-        Grab your camera and start spotting! Explore multiple unique airport locations and photograph a huge variety of different aircraft as you build out your collection.
-      </p>
-    </div>
-  </div>
-
-  <h3 class="games-title">Games with DT Studios</h3>
-  <div class="games-grid">
-    <a class="game-card" href="https://www.roblox.com/games/135079017614182/HITBLOX" target="_blank" rel="noopener noreferrer">
-      <div class="project-name">HITBLOX</div>
-      <div class="project-sub">First-person stealth · 2026</div>
-      <div class="project-metric">14.1M+ visits</div>
-      <p>Take contracts as a hired assassin. Steal disguises, stage accidents and slip away before anyone notices.</p>
-      <span class="project-badge">Live on Roblox</span>
-    </a>
-    <a class="game-card" href="https://www.roblox.com/games/117591139715820/Spider-Wars" target="_blank" rel="noopener noreferrer">
-      <div class="project-name">Spider-Wars</div>
-      <div class="project-sub">Open-world action · 2026</div>
-      <div class="project-metric">4.8M+ visits</div>
-      <p>Web-swing across a huge city, fight enemy squads and a symbiote boss, or battle other heroes in PvP.</p>
-      <span class="project-badge">Live on Roblox</span>
-    </a>
-    <a class="game-card" href="https://www.roblox.com/games/92884771710232/Jelly-Merge" target="_blank" rel="noopener noreferrer">
-      <div class="project-name">ASMR Jelly Merge</div>
-      <div class="project-sub">Puzzle / Merge · 2026</div>
-      <div class="project-metric">1M+ visits</div>
-      <p>Merge squishy jellies into bigger numbers with satisfying ASMR sounds, daily missions and unlockable styles.</p>
-      <span class="project-badge">Live on Roblox</span>
-    </a>
-    <a class="game-card" href="https://www.roblox.com/games/106805326153309/Hair-Salon-Duels" target="_blank" rel="noopener noreferrer">
-      <div class="project-name">Hair Salon Duels</div>
-      <div class="project-sub">1v1 party game · 2026</div>
-      <div class="project-metric">127K+ visits</div>
-      <p>Cut, curl and dye hair to match a requested look. The most accurate stylist wins the duel.</p>
-      <span class="project-badge">Live on Roblox</span>
-    </a>
-    <a class="game-card" href="https://www.roblox.com/games/114138789448181/Make-Dresses" target="_blank" rel="noopener noreferrer">
-      <div class="project-name">Make Dresses</div>
-      <div class="project-sub">Dress-up sim · 2026</div>
-      <div class="project-metric">9.2M+ visits</div>
-      <p>Run a fashion studio: measure customers, choose patterns and fabrics, then cut and sew their outfits.</p>
-      <span class="project-badge">Live on Roblox</span>
-    </a>
-    <a class="game-card" href="https://www.roblox.com/games/70990751935174/Violent-Party" target="_blank" rel="noopener noreferrer">
-      <div class="project-name">Violent Party!</div>
-      <div class="project-sub">Party / Minigames · 2026</div>
-      <div class="project-metric">26.7M+ visits</div>
-      <p>A collection of chaotic party minigames to play against your friends.</p>
-      <span class="project-badge">Live on Roblox</span>
-    </a>
-    <a class="game-card" href="https://www.roblox.com/games/87718131028619/Popcorn-Cleanup" target="_blank" rel="noopener noreferrer">
-      <div class="project-name">Popcorn Cleanup</div>
-      <div class="project-sub">Cleaning sim / Horror · 2026</div>
-      <div class="project-metric">594K+ visits</div>
-      <p>Clean up a movie theater buried in popcorn, and hide in the piles when the lights go out.</p>
-      <span class="project-badge">Live on Roblox</span>
-    </a>
-    <a class="game-card" href="https://www.roblox.com/games/140589522816282/Might-Be-Stolen" target="_blank" rel="noopener noreferrer">
-      <div class="project-name">Might Be Stolen</div>
-      <div class="project-sub">Shopkeeping tycoon · 2026</div>
-      <div class="project-metric">319K+ visits</div>
-      <p>Run a black-market shop: buy suspicious goods, spot counterfeits and haggle with customers.</p>
-      <span class="project-badge">Live on Roblox</span>
-    </a>
-    <a class="game-card" href="https://www.roblox.com/games/97641115295026/Pray-For-Brainrots" target="_blank" rel="noopener noreferrer">
-      <div class="project-name">Pray for Brainrots</div>
-      <div class="project-sub">Collection tycoon · 2026</div>
-      <div class="project-metric">3.1M+ visits</div>
-      <p>Pray at the Gates of Heaven to break them open, grab Brainrots and earn money back at your base.</p>
-      <span class="project-badge">Live on Roblox</span>
-    </a>
-    <a class="game-card" href="https://www.roblox.com/games/110957280844226/Build-Your-SCP-Foundation" target="_blank" rel="noopener noreferrer">
-      <div class="project-name">Build Your SCP Foundation</div>
-      <div class="project-sub">Building sim · 2026</div>
-      <div class="project-metric">927K+ visits</div>
-      <p>Build a maze, fill it with monsters that catch visitors, and explore other players' creations.</p>
-      <span class="project-badge">Live on Roblox</span>
-    </a>
-    <a class="game-card" href="https://www.roblox.com/games/88793580588296/ChinaSide-Tycoon" target="_blank" rel="noopener noreferrer">
-      <div class="project-name">ChinaSide Tycoon</div>
-      <div class="project-sub">Business tycoon · 2026</div>
-      <div class="project-metric">3.4M+ visits</div>
-      <p>Run a shipping agency: photograph and pack orders, hire staff, open a factory and survive police raids.</p>
-      <span class="project-badge">Live on Roblox</span>
-    </a>
   </div>
 
   <div class="and-more">... and more!</div>
@@ -1209,6 +1285,35 @@ end</pre></div>
     window.addEventListener('load', queue);
     document.addEventListener('visibilitychange', update);
     queue();
+  })();
+
+  // Games slider: arrows, counter and keyboard. Swiping and scrolling are built in.
+  (function () {
+    var row = document.getElementById('gameSlides'), slides = row.children;
+    var prev = document.getElementById('gamePrev'), next = document.getElementById('gameNext');
+    var count = document.getElementById('gameCount'), now = 0;
+    function left(i) { return slides[i].offsetLeft - slides[0].offsetLeft; }
+    function show() {
+      var x = row.scrollLeft; now = 0;
+      for (var i = 1; i < slides.length; i++) if (Math.abs(left(i) - x) < Math.abs(left(now) - x)) now = i;
+      if (x > 0 && x + row.clientWidth >= row.scrollWidth - 2) now = slides.length - 1;
+      count.textContent = (now + 1) + ' / ' + slides.length;
+      prev.disabled = now === 0; next.disabled = now === slides.length - 1;
+    }
+    function go(i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      row.scrollTo({ left: left(i), behavior: calm ? 'auto' : 'smooth' });
+    }
+    prev.addEventListener('click', function () { go(now - 1); });
+    next.addEventListener('click', function () { go(now + 1); });
+    row.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(now + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(now - 1); }
+    });
+    row.addEventListener('scroll', show, { passive: true });
+    window.addEventListener('resize', show);
+    show();
   })();
 </script>
 </body>
