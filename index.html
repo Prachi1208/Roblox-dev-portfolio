@@ -198,11 +198,29 @@
 
   /* SYSTEMS DISCLAIMER */
   .systems-disclaimer {
-    font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted);
-    line-height: 1.8; max-width: 680px; margin: -1.5rem 0 2.5rem;
-    padding: 1rem 1.25rem; border-left: 2px solid var(--red); background: var(--surface2);
+    font-size: clamp(1.1rem, 2.4vw, 1.5rem); font-weight: 700; color: #fff;
+    line-height: 1.4; margin: -1rem 0 2.5rem; padding: 1.5rem 1.75rem;
+    background: #c81e1e; border: 2px solid var(--red);
+    box-shadow: 0 0 40px var(--red-glow);
   }
-  .systems-disclaimer strong { color: var(--text); }
+  .systems-disclaimer strong {
+    display: block; font-weight: 800; font-size: 1.35em; line-height: 1.2; margin-bottom: 0.3rem;
+  }
+
+  /* MADE BY ME TAG */
+  .made-by-me {
+    display: inline-block; font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+    line-height: 1.4; padding: 0.4rem 0.85rem; margin-bottom: 0.9rem;
+    background: var(--green); color: #04140b;
+  }
+
+  /* SOUND BUTTON */
+  .sound-btn {
+    position: absolute; top: 0.75rem; right: 0.75rem; z-index: 2;
+    font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+    padding: 0.7rem 1rem; min-height: 44px; background: var(--red); color: #fff; border: none; cursor: pointer;
+  }
+  .sound-btn[hidden] { display: none; }
 
   /* SKILLS */
   .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
@@ -281,6 +299,8 @@
   .review-card:hover { border-color: var(--border2); transform: translateY(-2px); }
   .review-card-img { display: block; line-height: 0; border-bottom: 1px solid var(--border); background: var(--surface2); }
   .review-card-img img { display: block; width: 100%; height: auto; max-height: 480px; object-fit: contain; }
+  .review-card-img-small { background: #1a1a1e; padding: 1.5rem; }
+  .review-card-img-small img { max-width: 610px; margin: 0 auto; }
   .review-card-body { padding: 1.25rem 1.5rem 1.5rem; }
   .review-quote-mark { font-family: var(--font-mono); font-size: 2rem; color: var(--red); line-height: 1; margin-bottom: 0.5rem; opacity: 0.6; }
   .review-card-body { padding: 1.25rem 1.5rem 1.5rem; }
@@ -372,51 +392,55 @@
 
   <div class="system-card">
     <div class="system-header">
+      <div class="made-by-me">Build, UI &amp; everything made by me</div>
       <div class="system-name">Iceland Traversal &amp; Checkpoints</div>
       <p class="system-desc">Players cross a frozen sea by jumping between drifting ice floes, collecting stars along the way. Glowing crystals act as checkpoints, and players can plant their own crystal so a fall doesn't send them all the way back.</p>
     </div>
     <div class="system-body">
       <div class="video-frame">
-        <video controls autoplay muted loop playsinline preload="auto" src="Iceland.mp4"></video>
-        <div class="video-label">Iceland.mp4</div>
+        <video controls loop playsinline preload="none" poster="poster-icelandnew.jpg" src="IcelandNew.mp4"></video>
+        <div class="video-label">Iceland</div>
       </div>
     </div>
   </div>
 
   <div class="system-card">
     <div class="system-header">
+      <div class="made-by-me">Build, UI &amp; everything made by me</div>
       <div class="system-name">Build a Home System</div>
       <p class="system-desc">A home-decorating system with a categorised furniture shop, search, and a personal inventory. Items show a live placement preview, can be rotated before they're placed, and support both floor and wall furniture.</p>
     </div>
     <div class="system-body">
       <div class="video-frame">
-        <video controls autoplay muted loop playsinline preload="auto" src="BuildAHome.mp4"></video>
-        <div class="video-label">BuildAHome.mp4</div>
+        <video controls loop playsinline preload="none" poster="poster-buildahome.jpg" src="BuildAHome.mp4"></video>
+        <div class="video-label">Build a Home</div>
       </div>
     </div>
   </div>
 
   <div class="system-card">
     <div class="system-header">
+      <div class="made-by-me">Build, UI &amp; everything made by me</div>
       <div class="system-name">Tulip Field Wither System</div>
       <p class="system-desc">Players wither a dense field of tulips, with the decay spreading outward from plant to plant and paying out coins. Earnings feed into a skill tree with upgrades such as withering more plants at once.</p>
     </div>
     <div class="system-body">
       <div class="video-frame">
-        <video controls autoplay muted loop playsinline preload="auto" src="TulipField.mp4"></video>
-        <div class="video-label">TulipField.mp4</div>
+        <video controls loop playsinline preload="none" poster="poster-tulipfield.jpg" src="TulipField.mp4"></video>
+        <div class="video-label">Tulip Field</div>
       </div>
     </div>
   </div>
 
   <div class="system-card">
     <div class="system-header">
+      <div class="made-by-me">Build, UI &amp; everything made by me</div>
       <div class="system-name">Weapon System</div>
       <p class="system-desc">A first-person arsenal for a balloon-shooting game, from rifles to a flamethrower, gravity cannon and rainbow laser. Each weapon has its own ammo and effects, with a dev panel for swapping between them while testing.</p>
     </div>
     <div class="system-body">
       <div class="video-frame">
-        <video controls autoplay muted loop playsinline preload="auto" src="Crawler.mp4"></video>
+        <video controls loop playsinline preload="none" poster="poster-crawler.jpg" src="Crawler.mp4"></video>
         <div class="video-label">Weapons</div>
       </div>
     </div>
@@ -424,12 +448,13 @@
 
   <div class="system-card">
     <div class="system-header">
+      <div class="made-by-me">Build, UI &amp; everything made by me</div>
       <div class="system-name">Crawler Boss Fight</div>
       <p class="system-desc">A night-time boss encounter against the Crawler, a giant skeleton that chases the player across sand and water. Includes a live boss health bar, hit damage and pursuit behaviour.</p>
     </div>
     <div class="system-body">
       <div class="video-frame">
-        <video controls autoplay muted loop playsinline preload="auto" src="CrawlerReal.mp4"></video>
+        <video controls loop playsinline preload="none" poster="poster-crawlerreal.jpg" src="CrawlerReal.mp4"></video>
         <div class="video-label">Crawler</div>
       </div>
     </div>
@@ -437,12 +462,13 @@
 
   <div class="system-card">
     <div class="system-header">
+      <div class="made-by-me">Build, UI &amp; everything made by me</div>
       <div class="system-name">Parkour Inc Cutscene</div>
       <p class="system-desc">An animated intro cutscene for Parkour Inc, with a pirate crew, scripted camera moves and multiple locations, ending with the player stranded on an island.</p>
     </div>
     <div class="system-body">
       <div class="video-frame">
-        <video controls autoplay muted loop playsinline preload="auto" src="Parkour Inc DEV place - Roblox Studio 2026-09-17 18-51-34 (1).mp4"></video>
+        <video controls loop playsinline preload="none" poster="poster-parkour-inc-dev-place-ro.jpg" src="Parkour Inc DEV place - Roblox Studio 2026-09-17 18-51-34 (1).mp4"></video>
         <div class="video-label">Parkour Inc</div>
       </div>
     </div>
@@ -501,7 +527,7 @@ end</pre></div>
       <p class="code-caption">Runs entirely server-side so a client can never fake owning orbs it doesn't have. It checks the player holds at least 3 matching orbs before touching anything, removes exactly 3 (preferring ones that were equipped), grants the next tier via a shared merge-order lookup, and re-equips the result if the consumed orbs were in use, so a player's loadout never silently breaks mid-merge.</p>
       </div>
       <div class="video-frame">
-        <video controls autoplay muted loop playsinline preload="auto" src="MergeSystem.mp4"></video>
+        <video controls loop playsinline preload="none" poster="poster-mergesystem.jpg" src="MergeSystem.mp4"></video>
         <div class="video-label">MergeSystem.mp4</div>
       </div>
     </div>
@@ -519,7 +545,7 @@ end</pre></div>
       <p class="code-caption">Add a short explanation of how the fly system works — e.g. BodyVelocity/AlignPosition approach, input handling, and how it restores normal movement on toggle-off.</p>
       </div>
       <div class="video-frame">
-        <video controls autoplay muted loop playsinline preload="auto" src="Fly.mp4"></video>
+        <video controls loop playsinline preload="none" poster="poster-fly.jpg" src="Fly.mp4"></video>
         <div class="video-label">Fly.mp4</div>
       </div>
     </div>
@@ -536,7 +562,7 @@ end</pre></div>
 
       <div class="system-body">
           <div class="video-frame">
-              <video controls autoplay muted loop playsinline preload="auto" src="Elevator.mp4"></video>
+              <video controls loop playsinline preload="none" poster="poster-elevator.jpg" src="Elevator.mp4"></video>
               <div class="video-label">Elevator.mp4</div>
           </div>
       </div>
@@ -685,13 +711,13 @@ end</pre></div>
     </div>
 
     <div class="review-card">
-      <div class="review-card-img">
-        <img src="vouch2.png" alt="Client vouch 2" onerror="this.parentElement.style.background='#1a1a26'; this.style.display='none'">
+      <div class="review-card-img review-card-img-small">
+        <img src="vouch2-fixed.png" alt="Client vouch 2" onerror="this.parentElement.style.background='#1a1a26'; this.style.display='none'">
       </div>
       <div class="review-card-body">
         <div class="review-quote-mark">"</div>
         <div class="review-project">Anime Nexus — Tower Defense</div>
-        <p class="review-text">"Alright, good luck—though you're handling it well so far like a pro "Feedback from "Shadow," owner of a tower defense game featuring anime-inspired characters and wave-based combat.</p>
+        <p class="review-text">"Alright, good luck—though you're handling it well so far like a pro." Feedback from "Shadow," owner of a tower defense game featuring anime-inspired characters and wave-based combat.</p>
       </div>
     </div>
 
@@ -956,6 +982,82 @@ end</pre></div>
     btn.classList.toggle('is-open', isOpen);
     btn.lastChild.textContent = isOpen ? ' Hide Script' : ' Show Script';
   }
+
+  // Videos: play from the start when scrolled into view, stop when scrolled away.
+  // Desktop plays one at a time. Phones play every video on screen, with sound on the most central one.
+  (function () {
+    var videos = Array.prototype.slice.call(document.querySelectorAll('.video-frame video'));
+    var phone = window.matchMedia('(max-width: 640px), (pointer: coarse)');
+    var wantSound = true;   // becomes false if the visitor mutes a video
+    var blocked = false;    // browser refuses sound until the visitor clicks or taps
+    var playing = [], main = null, queued = false;
+
+    videos.forEach(function (v) {
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'sound-btn'; btn.hidden = true;
+      btn.textContent = 'Tap for sound';
+      v.parentElement.appendChild(btn);
+      v._btn = btn; v._muted = false;
+      btn.addEventListener('click', function () { wantSound = true; unlock(); });
+      v.addEventListener('volumechange', function () {
+        if (v.muted === v._muted) return;      // changed by this script
+        v._muted = v.muted; wantSound = !v.muted;
+        if (wantSound) blocked = false;
+        applySound();
+      });
+    });
+
+    function setMuted(v, m) { v._muted = m; v.muted = m; }
+
+    function applySound() {
+      videos.forEach(function (v) {
+        setMuted(v, !(v === main && wantSound && !blocked));
+        v._btn.hidden = !(v === main && wantSound && blocked);
+      });
+    }
+
+    function start(v) {
+      try { v.currentTime = 0; } catch (e) {}
+      var p = v.play();
+      if (p) p.catch(function (err) {
+        if (err.name !== 'NotAllowedError' || playing.indexOf(v) < 0 || v.muted) return;
+        blocked = true; applySound();
+        var again = v.play(); if (again) again.catch(function () {});
+      });
+    }
+
+    function unlock() {
+      if (!blocked) return;
+      blocked = false; applySound();
+      if (main && main.paused) { var p = main.play(); if (p) p.catch(function () {}); }
+    }
+    ['click', 'touchend', 'keydown'].forEach(function (e) { document.addEventListener(e, unlock); });
+
+    function update() {
+      queued = false;
+      var h = window.innerHeight, seen = [];
+      if (!document.hidden) videos.forEach(function (v) {
+        var r = v.getBoundingClientRect();
+        var shown = Math.min(r.bottom, h) - Math.max(r.top, 0);
+        if (r.height && shown >= 0.5 * Math.min(r.height, h))
+          seen.push({ v: v, off: Math.abs((r.top + r.bottom) / 2 - h / 2) });
+      });
+      seen.sort(function (a, b) { return a.off - b.off; });
+      var next = (phone.matches ? seen : seen.slice(0, 1)).map(function (o) { return o.v; });
+      var oldMain = main, old = playing;
+      main = next[0] || null; playing = next;
+      old.forEach(function (v) { if (next.indexOf(v) < 0) v.pause(); });
+      if (main !== oldMain) applySound();
+      next.forEach(function (v) { if (old.indexOf(v) < 0) start(v); });
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    document.addEventListener('visibilitychange', update);
+    queue();
+  })();
 </script>
 </body>
 </html>
